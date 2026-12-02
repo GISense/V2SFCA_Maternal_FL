@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/concept.png" alt="城市与乡村居民对出行负担的反应不同" width="640">
+  <img src="./assets/travel_burden.png" alt="城市与乡村居民对出行负担的反应不同" width="820">
 </p>
 
 ## 📚 目录
@@ -61,13 +61,11 @@ keywords = {Maternal healthcare, Accessibility, Variable catchment 2SFCA (V2SFCA
 
 空间可达性指人们获得某项服务的难易程度，它既取决于有多少供给，也取决于人们愿意为此出行多远。常用的测度方法，例如广义两步移动搜索法（G2SFCA），通常假设所有人使用同一个距离衰减函数和同一个搜寻半径。但现实中，不同类型地区的出行行为差别很大：与都市区居民相比，城市化程度较低地区的居民对长距离出行的容忍度可能更高。
 
-本仓库实现的是一种**数据驱动、分地区类型（area-specific）的可变搜寻半径两步移动搜索法（V2SFCA）**。距离衰减函数和搜寻阈值由观测到的出行流量通过重力模型标定，并且对每种地区类型分别标定（论文中为都市区 metropolitan、小都市区 micropolitan、小城镇 small town 和乡村 rural 四类）。随后用这些分区参数计算可达性。
-
 <p align="center">
-  <img src="./assets/decay_curves.png" alt="各地区类型的实证距离衰减曲线" width="760">
-  <br>
-  <sub><b>各地区类型的实证距离衰减曲线。</b>距离衰减只在到达最近的设施之后才开始发生。</sub>
+  <img src="./assets/area_specific_catchments.png" alt="城市与乡村地区的搜寻范围和距离衰减不同" width="720">
 </p>
+
+本仓库实现的是一种**数据驱动、分地区类型（area-specific）的可变搜寻半径两步移动搜索法（V2SFCA）**。距离衰减函数和搜寻阈值由观测到的出行流量通过重力模型标定，并且对每种地区类型分别标定（论文中为都市区 metropolitan、小都市区 micropolitan、小城镇 small town 和乡村 rural 四类）。随后用这些分区参数计算可达性。
 
 方法的三个要点：
 
@@ -164,6 +162,12 @@ Rural,lognormal,0.1962,19.85,141.61
 | `lognormal` | `f(x) = exp(-beta * ln(x + 1)^2)` |
 
 一个组合的权重：当 `travel_cost <= d_min` 时为 1，在 `d_min` 与 `d0` 之间按 `f` 计算，当 `travel_cost > d0` 时为 0。
+
+<p align="center">
+  <img src="./assets/decay_curves.png" alt="各地区类型的实证距离衰减曲线" width="760">
+  <br>
+  <sub><b>各地区类型的实证距离衰减曲线。</b>距离衰减只在到达最近的设施之后才开始发生。</sub>
+</p>
 
 这五种备选形式参考自 Wang and Liu (2023)，此处以调整后的出行成本表示：
 

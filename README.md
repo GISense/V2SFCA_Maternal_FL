@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/concept.png" alt="Response to travel burden differs between urban and rural residents" width="640">
+  <img src="./assets/travel_burden.png" alt="Response to travel burden differs between urban and rural residents" width="820">
 </p>
 
 ## 📚 Table of Contents
@@ -57,13 +57,11 @@ keywords = {Maternal healthcare, Accessibility, Variable catchment 2SFCA (V2SFCA
 
 Spatial accessibility, the ease with which people can reach a service, depends on how much supply is available and on how far people are willing to travel for it. Widely used measures, such as the Generalized Two-Step Floating Catchment Area method (G2SFCA), usually assume one distance decay function and one catchment size for everybody. In reality, people in different kinds of places travel very differently: residents of less urbanised areas may have a higher tolerance for long trips than residents of metropolitan areas.
 
-This repository implements a **data-driven, area-specific Variable-catchment 2SFCA (V2SFCA)**. Distance decay functions and catchment thresholds are calibrated from observed travel flows with gravity models, separately for each area type (metropolitan, micropolitan, small town and rural in the paper). Accessibility is then computed with these area-specific parameters.
-
 <p align="center">
-  <img src="./assets/decay_curves.png" alt="Empirical distance decay curves by area type" width="760">
-  <br>
-  <sub><b>Empirical distance decay curves by area type.</b> Distance decay occurs only after the nearest facility has been reached.</sub>
+  <img src="./assets/area_specific_catchments.png" alt="Catchments and distance decay differ between urban and rural areas" width="720">
 </p>
+
+This repository implements a **data-driven, area-specific Variable-catchment 2SFCA (V2SFCA)**. Distance decay functions and catchment thresholds are calibrated from observed travel flows with gravity models, separately for each area type (metropolitan, micropolitan, small town and rural in the paper). Accessibility is then computed with these area-specific parameters.
 
 Three ideas define the method:
 
@@ -158,6 +156,12 @@ With the adjusted travel cost `x = travel_cost - d_min`:
 | `lognormal` | `f(x) = exp(-beta * ln(x + 1)^2)` |
 
 The weight of a pair is 1 when `travel_cost <= d_min`, follows `f` between `d_min` and `d0`, and is 0 when `travel_cost > d0`.
+
+<p align="center">
+  <img src="./assets/decay_curves.png" alt="Empirical distance decay curves by area type" width="760">
+  <br>
+  <sub><b>Empirical distance decay curves by area type.</b> Distance decay occurs only after the nearest facility has been reached.</sub>
+</p>
 
 The five candidate forms follow Wang and Liu (2023), written here in terms of the adjusted travel cost:
 
